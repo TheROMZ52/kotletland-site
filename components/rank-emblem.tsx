@@ -37,12 +37,12 @@ const trophy = (fill: string, accent: string, plus: boolean) => (
 )
 
 const emblems: Record<string, Emblem> = {
-  VIP: { colors: ['#B9A9F2', '#A492E9', '#8F7BE0'], art: (f, a) => shield(f, a, false) },
-  'VIP+': { colors: ['#C4B0FF', '#B199FA', '#9E83F5', '#8B6CF0'], art: (f, a) => shield(f, a, true) },
-  MVP: { colors: ['#9CB5FF', '#829AF5', '#687EEB'], art: (f, a) => trophy(f, a, false) },
-  'MVP+': { colors: ['#D6A9FF', '#C18FF7', '#AD76F0', '#985CE8'], art: (f, a) => trophy(f, a, true) },
+  VIP: { colors: ['#8FF7FF', '#4DB5FF', '#4D7CFF'], art: (f, a) => shield(f, a, false) },
+  'VIP+': { colors: ['#5CF2FF', '#5CB9FF', '#6C8CFF', '#8B6BFF'], art: (f, a) => shield(f, a, true) },
+  MVP: { colors: ['#FFF08A', '#FFC93D', '#FF8F3D'], art: (f, a) => trophy(f, a, false) },
+  'MVP+': { colors: ['#FFC247', '#FF9253', '#FF666A', '#FF3D8B'], art: (f, a) => trophy(f, a, true) },
   ELITE: {
-    colors: ['#E7B5FF', '#CE90F4', '#B46BEA', '#9E5EE1', '#8752D8'],
+    colors: ['#FF7AD9', '#D363F6', '#986BFF', '#608EFF', '#3DC8FF'],
     art: (f, a) => (
       <>
         <path d="M26 14h44l18 24-40 50L8 38z" fill={f} stroke={a} strokeWidth="3" strokeLinejoin="round" />
@@ -52,7 +52,7 @@ const emblems: Record<string, Emblem> = {
     )
   },
   LEGEND: {
-    colors: ['#FFF0C2', '#F5DD9F', '#EBCA7C', '#DCB686', '#C9A0BB', '#B58AF1'],
+    colors: ['#FFF3B0', '#FFE06A', '#FFC935', '#FFAA22', '#FF8528', '#FF5E3A'],
     art: (f, a) => (
       <>
         <path d="M10 70 6 26l24 20 18-30 18 30 24-20-4 44z" fill={f} stroke={a} strokeWidth="3" strokeLinejoin="round" />
@@ -67,7 +67,7 @@ const emblems: Record<string, Emblem> = {
     )
   },
   NEXVOR: {
-    colors: ['#FFFFFF', '#E1D4FF', '#BCA1FF', '#946DEF', '#916AE0', '#FFFFFF'],
+    colors: ['#5CD6FF', '#7B9FFF', '#A572F8', '#E956E2', '#FF65A8', '#FF8A5C'],
     art: (f, a) => (
       <>
         <polygon points="48,4 86,26 86,70 48,92 10,70 10,26" fill="#12091f" stroke={a} strokeWidth="3.5" strokeLinejoin="round" />
