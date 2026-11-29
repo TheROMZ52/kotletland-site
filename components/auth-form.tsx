@@ -58,7 +58,7 @@ export function AuthForm({ mode, notice }: { mode: 'login' | 'register'; notice?
         <button className="btn btn-primary btn-block" disabled={busy} type="submit">{busy ? 'کمی صبر کن…' : isLogin ? 'ورود' : 'ساخت اکانت'}</button>
       </form>
       {message && <div className={`notice notice-${message.kind}`} role={message.kind === 'err' ? 'alert' : 'status'}>{message.text}</div>}
-      {isLogin && <p className="auth-switch">رمزت رو فراموش کردی؟ از <a href="https://nexvordev.ir" target="_blank" rel="noopener noreferrer">سایت اصلی نکسور</a> ریستش کن. حساب‌ها مشترکه.</p>}
+      {isLogin && <p className="auth-switch"><Link href="/forgot-password">رمزت رو فراموش کردی؟</Link></p>}
       <p className="auth-switch">{isLogin ? <>اکانت نداری؟ <Link href="/register">ثبت‌نام کن</Link></> : <>اکانت داری؟ <Link href="/login">وارد شو</Link></>}</p>
     </div>
   )
