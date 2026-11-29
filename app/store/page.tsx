@@ -1,5 +1,7 @@
 import type { Metadata } from 'next'
+import { JsonLd } from '@/components/json-ld'
 import { RankEmblem } from '@/components/rank-emblem'
+import { absoluteUrl } from '@/lib/site'
 import { PageHeader } from '@/components/page-header'
 import { getStoreProducts } from '@/lib/store'
 import { formatNumber } from '@/lib/format'
@@ -19,13 +21,13 @@ const currencyLabel: Record<string, string> = { COINS: 'سکه', TOMAN: 'توم�
 
 // Icon and the in-game prefix gradient of each rank (from the LuckPerms prefixes).
 const rankStyle: Record<string, { icon: string; colors: string[] }> = {
-  VIP: { icon: '🎖️', colors: ['#B9A9F2', '#A492E9', '#8F7BE0'] },
-  'VIP+': { icon: '🎖️', colors: ['#C4B0FF', '#B199FA', '#9E83F5', '#8B6CF0'] },
-  MVP: { icon: '🏆', colors: ['#9CB5FF', '#829AF5', '#687EEB'] },
-  'MVP+': { icon: '🏆', colors: ['#D6A9FF', '#C18FF7', '#AD76F0', '#985CE8'] },
-  ELITE: { icon: '💎', colors: ['#E7B5FF', '#CE90F4', '#B46BEA', '#9E5EE1', '#8752D8'] },
-  LEGEND: { icon: '👑', colors: ['#FFF0C2', '#F5DD9F', '#EBCA7C', '#DCB686', '#C9A0BB', '#B58AF1'] },
-  NEXVOR: { icon: '⚡', colors: ['#FFFFFF', '#E1D4FF', '#BCA1FF', '#946DEF', '#916AE0', '#FFFFFF'] }
+  VIP: { icon: '🎖️', colors: ['#8FF7FF', '#4DB5FF', '#4D7CFF'] },
+  'VIP+': { icon: '🎖️', colors: ['#5CF2FF', '#5CB9FF', '#6C8CFF', '#8B6BFF'] },
+  MVP: { icon: '🏆', colors: ['#FFF08A', '#FFC93D', '#FF8F3D'] },
+  'MVP+': { icon: '🏆', colors: ['#FFC247', '#FF9253', '#FF666A', '#FF3D8B'] },
+  ELITE: { icon: '💎', colors: ['#FF7AD9', '#D363F6', '#986BFF', '#608EFF', '#3DC8FF'] },
+  LEGEND: { icon: '👑', colors: ['#FFF3B0', '#FFE06A', '#FFC935', '#FFAA22', '#FF8528', '#FF5E3A'] },
+  NEXVOR: { icon: '⚡', colors: ['#5CD6FF', '#7B9FFF', '#A572F8', '#E956E2', '#FF65A8', '#FF8A5C'] }
 }
 
 async function loadItems(): Promise<Item[]> {
@@ -45,8 +47,29 @@ async function loadItems(): Promise<Item[]> {
 export default async function StorePage() {
   const items = await loadItems()
 
+  const priced = items.filter((item) => item.price > 0 && item.currency === 'TOMAN')
+  const structured = priced.length
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'ItemList',
+        name: 'رنک‌های NexvorDev',
+        itemListElement: priced.map((item, index) => ({
+          '@type': 'ListItem',
+          position: index + 1,
+          item: {
+            '@type': 'Product',
+            name: `رنک ${item.name} سرور NexvorDev`,
+            description: item.description || `رنک ${item.name} در سرور ماینکرفت NexvorDev`,
+            brand: { '@type': 'Brand', name: 'NexvorDev' },
+            offers: { '@type': 'Offer', priceCurrency: 'IRR', price: String(item.price * 10), availability: 'https://schema.org/InStock', url: absoluteUrl('/store') }
+          }
+        }))
+      }
+    : null
+
   return (
     <>
+      {structured && <JsonLd data={structured} />}
       <PageHeader
         title="فروشگاه"
         path="/store"
