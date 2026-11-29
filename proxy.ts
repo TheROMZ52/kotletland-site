@@ -3,6 +3,11 @@ import { NextResponse, type NextRequest } from 'next/server'
 
 /** Keeps the Supabase session cookies fresh for logged-in visitors. */
 export async function proxy(request: NextRequest) {
+  if (request.nextUrl.hostname.toLowerCase() === 'kootletlan-site.vercel.app') {
+    const destination = new URL(`${request.nextUrl.pathname}${request.nextUrl.search}`, 'https://site.nexvordev.ir')
+    return NextResponse.redirect(destination, 301)
+  }
+
   const url = process.env.NEXVOR_SUPABASE_URL
   const key = process.env.NEXVOR_SUPABASE_PUBLISHABLE_KEY
   if (!url || !key || !request.cookies.getAll().some((cookie) => cookie.name.startsWith('sb-'))) return NextResponse.next()
