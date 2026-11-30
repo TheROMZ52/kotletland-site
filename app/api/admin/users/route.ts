@@ -73,7 +73,7 @@ export async function PATCH(request: Request) {
     await db.execute('DELETE FROM minecraft_link_codes WHERE user_id = ?', [id])
   }
   const temporaryPassword: string | null = null
-  if (resetPassword) return NextResponse.json({ error: 'ریست رمز از اینجا ممکن نیست. حساب‌ها مشترک با سایت اصلی هستن؛ کاربر از سایت اصلی «فراموشی رمز» رو بزنه.' }, { status: 400 })
+  if (resetPassword) return NextResponse.json({ error: 'ریست رمز از اینجا ممکن نیست؛ کاربر از صفحه‌ی «فراموشی رمز» خودش لینک ریست می‌گیره.' }, { status: 400 })
   if (!updates.length && !unlinkMinecraft && !forceLogout && !resetPassword) return NextResponse.json({ error: 'تغییری ارسال نشده است.' }, { status: 400 })
 
   if (updates.length) {

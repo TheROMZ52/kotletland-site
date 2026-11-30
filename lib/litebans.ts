@@ -1,4 +1,4 @@
-import { db } from '@/lib/db'
+import { litebansDb } from '@/lib/litebans-db'
 
 export type LiteBansPunishment = {
   id: string | number
@@ -38,7 +38,7 @@ export async function getLiteBansPunishments(uuid: string, limit = 100): Promise
           'ORDER BY time DESC',
           'LIMIT 200'
         ].join(' ')
-        const [fullRows] = await db.execute<any[]>(sql, [uuid])
+        const [fullRows] = await litebansDb.execute<any[]>(sql, [uuid])
         rows = fullRows
       } catch {
         const sql = [
@@ -48,7 +48,7 @@ export async function getLiteBansPunishments(uuid: string, limit = 100): Promise
           'ORDER BY time DESC',
           'LIMIT 200'
         ].join(' ')
-        const [basicRows] = await db.execute<any[]>(sql, [uuid])
+        const [basicRows] = await litebansDb.execute<any[]>(sql, [uuid])
         rows = basicRows
       }
 

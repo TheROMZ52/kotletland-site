@@ -18,7 +18,9 @@ export async function GET(request: Request) {
   if (ok) {
     const { data } = await supabase.auth.getUser()
     if (data.user) await completeLogin(data.user)
-    return NextResponse.redirect(new URL('/account', url.origin))
+    const next = url.searchParams.get('next') || ''
+    const safeNext = /^\/[A-Za-z0-9\-_/]*$/.test(next) && !next.startsWith('//') ? next : '/account'
+    return NextResponse.redirect(new URL(safeNext, url.origin))
   }
   return NextResponse.redirect(new URL('/login?error=callback', url.origin))
 }

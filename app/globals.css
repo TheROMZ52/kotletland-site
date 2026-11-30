@@ -2039,3 +2039,6 @@ body::before, body::after { display: none; }
 .rank-emblem { display: block; width: 92px; height: 92px; margin: 2px auto 10px; transition: transform .3s ease; }
 .tier-rank h2 { text-align: center; }
 @media (hover: hover) { .tier-rank:hover .rank-emblem { transform: translateY(-4px) scale(1.06) rotate(-2deg); } }
+
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 520px) { .field-row { grid-template-columns: 1fr; gap: 0; } }
